@@ -1,0 +1,27 @@
+/* Sign-up panel, shared by the landing pages and /start. The states come from the address hash. */
+.su{background:#fff1dc;color:#0b0e12;border-radius:22px;padding:22px 22px 18px;text-align:left;font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;scroll-margin-top:16px}
+.su p{margin:0;color:#2b2a27}
+.su b{color:#0b0e12;overflow-wrap:anywhere}
+.su .su-h{margin:0 0 6px;font-size:1.55rem;line-height:1.15;color:#0b0e12;letter-spacing:-.01em}
+.su-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}
+.su-l{flex-basis:100%;font-weight:600;font-size:.95rem}
+.su input[type=email]{flex:1 1 200px;min-width:0;height:52px;padding:0 16px;font:inherit;color:#0b0e12;background:#fff;border:1.5px solid #8b7c63;border-radius:14px;-webkit-appearance:none;appearance:none}
+.su input::placeholder{color:#6e675b;opacity:1}
+.su input[aria-invalid=true]{border-color:#a3271a}
+.su button{flex:0 0 auto;min-width:118px;height:52px;padding:0 22px;font:inherit;font-weight:650;color:#fff1dc;background:#0b0e12;border:0;border-radius:14px;cursor:pointer;touch-action:manipulation}
+.su button:hover{background:#242a31}
+.su button:disabled{background:#4a4a46;cursor:default}
+.su :focus-visible{outline:3px solid #17756a;outline-offset:2px;border-radius:14px}
+.su a{color:#0b0e12;text-underline-offset:3px}
+.su a:hover{color:#17756a}
+.su .su-fine{font-size:.86rem;line-height:1.45;color:#4b463c}
+.su .su-bad{color:#a3271a;font-weight:600;margin:0 0 12px}
+.su-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.su-state{display:none;scroll-margin-top:90px}
+.su .su-state:focus{outline:0}
+.su-state p+p{margin-top:10px}
+.su-state:target{display:block}
+.su-state:target~form{display:none}
+.su .su-top{display:none;scroll-margin-top:90px}
+.su .su-top:target{display:block}
+@media (max-width:420px){.su{padding:18px 18px 16px;border-radius:20px;font-size:16px}.su button{min-width:104px;padding:0 16px}.su input[type=email]{flex-basis:160px}}

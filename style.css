@@ -36,6 +36,7 @@ h1,h2,h3{font-family:"New York",ui-serif,Georgia,serif;font-weight:600;letter-sp
 .badge{display:inline-block;line-height:0}
 .badge img{height:52px;width:auto;display:block}
 .note{color:var(--muted);font-size:.9rem;margin:14px 0 0}
+.hero .su{max-width:640px;margin:0 auto 26px}
 .shot-hero{margin:40px 0 0}
 .shot-hero img,figure img{display:block;width:100%;border-radius:12px;border:1px solid var(--line);background:var(--card)}
 .shot-hero img{box-shadow:0 24px 70px #000a}
@@ -90,7 +91,12 @@ footer p{margin:0}
 
 @media (max-width:560px){
   body{font-size:16px}
-  .hero{padding-top:36px}
+  .hero{padding-top:26px;display:flex;flex-direction:column}
+  .hero h1{margin-bottom:20px}
+  .hero .su{order:1;width:100%}
+  .hero .lead{order:2}
+  .hero .or{order:3}
+  .hero .shot-hero{order:4}
   section{padding-top:44px}
   .facts th,.facts td{display:block;width:auto;padding:4px 14px}
   .facts th{padding-top:12px;border-bottom:0}

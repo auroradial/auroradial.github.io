@@ -35,6 +35,7 @@
 <meta name="twitter:image" content="https://auroradial.app/og.png">
 <meta name="twitter:image:alt" content="Aurora Dial: astrología uraniana, Escuela de Hamburgo, dial de 90° y puntos medios en el Mac">
 <link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../signup.css">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 </head>
@@ -51,8 +52,26 @@
 <p class="eyebrow">Astrología uraniana · Escuela de Hamburgo · macOS</p>
 <h1 id="hero-title">El dial de 90° y los puntos medios de la Escuela de Hamburgo, en tu Mac</h1>
 <p class="lead">Aurora Dial es una herramienta de cálculo e investigación para la astrología uraniana: la Escuela de Hamburgo de Alfred Witte y la cosmobiología de Reinhold Ebertin. Gira el dial de 90°, lee puntos medios e imágenes planetarias y fecha arcos solares y tránsitos, con la precisión de NASA JPL DE440.</p>
-<a class="badge" href="https://apps.apple.com/app/apple-store/id6840237212?pt=128665136&amp;ct=website&amp;mt=8"><img src="../badge-mac-app-store.svg" alt="Descárgalo en el Mac App Store" width="156" height="40"></a>
-<p class="note">Descarga gratuita · Pro con un único pago · 3 días de prueba gratis · macOS 15 o posterior</p>
+<div class="su" id="signup">
+<div class="su-state" id="confirmed" tabindex="-1"><h2 class="su-h">Ya estás en la lista</h2><p>El próximo Astroletter te llega por la mañana. El 11 y el 12 de enero te recordamos el lanzamiento, tu mes gratis y el descuento del primer año.</p></div>
+<div class="su-state" id="ok" tabindex="-1" role="status"><h2 class="su-h">Mira tu correo</h2><p>Abre el correo que te acabamos de enviar y toca el botón. Así quedas en la lista.</p><p><b data-mail></b></p><p>¿No ha llegado? Mira en la carpeta de spam.</p></div>
+<form action="https://mlasmemqaoqcbaohqbww.supabase.co/functions/v1/subscribe" method="post">
+<p class="su-bad su-top" id="invalid">Este enlace ya no es válido. Escribe tu dirección otra vez y te enviamos uno nuevo.</p><p class="su-bad su-top" id="error">No se ha podido completar. Revisa la dirección e inténtalo de nuevo.</p>
+<h2 class="su-h">1 mes gratis y luego 30 % de descuento el primer año</h2>
+<p>Con el Astroletter recibes cada mañana un pronóstico concreto del día según la astrología uraniana. Y el 11 y el 12 de enero te avisamos, cuando la app llegue al iPhone y al iPad.</p>
+<div class="su-row">
+<label class="su-l" for="su-email">Tu correo electrónico</label>
+<input id="su-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required placeholder="tu@ejemplo.com" aria-describedby="su-err">
+<button type="submit" data-wait="Un momento…">Apuntarme</button>
+</div>
+<div id="su-err" role="alert"><p class="su-bad" data-e="email" hidden>Revisa la dirección: falta algo o hay un error.</p><p class="su-bad" data-e="rate" hidden>Demasiados intentos en poco tiempo. Inténtalo de nuevo en unos minutos.</p><p class="su-bad" data-e="net" hidden>No se ha podido completar. Comprueba la conexión e inténtalo de nuevo.</p></div>
+<div class="su-trap" aria-hidden="true"><label for="su-web">Website</label><input id="su-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="lang" value="es"><input type="hidden" name="source" value="home">
+<p class="su-fine">La oferta es para Aurora Dial Pro desde la versión 2.0 y llega por correo el 12 de enero. La prueba normal es de 14 días. Tras el primer año, Pro anual se renueva al precio normal; cancela cuando quieras. Los correos llegan en inglés y te das de baja con un toque. A partir de 16 años. <a href="privacy.html">Privacidad</a></p>
+</form>
+</div>
+<div class="or"><a class="badge" href="https://apps.apple.com/app/apple-store/id6840237212?pt=128665136&amp;ct=website&amp;mt=8"><img src="../badge-mac-app-store.svg" alt="Descárgalo en el Mac App Store" width="156" height="40"></a>
+<p class="note">Descarga gratuita · Pro con un único pago · 3 días de prueba gratis · macOS 15 o posterior</p></div>
 <div class="shot-hero"><img src="../assets/es/dial-800.jpg" srcset="../assets/es/dial-800.jpg 800w, ../assets/es/dial-1600.jpg 1600w" sizes="(min-width: 1120px) 1080px, 100vw" width="1600" height="1000" alt="El dial de 90° de Aurora Dial con puntos medios en el eje del puntero y tránsitos en el anillo exterior" fetchpriority="high" decoding="async"></div>
 </section>
 <section id="features" aria-labelledby="features-title">
@@ -118,6 +137,39 @@
 <a class="badge" href="https://apps.apple.com/app/apple-store/id6840237212?pt=128665136&amp;ct=website&amp;mt=8"><img src="../badge-mac-app-store.svg" alt="Descárgalo en el Mac App Store" width="156" height="40"></a>
 </section>
 </main>
+<script>
+(function () {
+  var box = document.getElementById("signup"), form = box.querySelector("form"), go = form.querySelector("button");
+  var from = /[?&](?:s|utm_source)=([\w-]{1,24})/.exec(location.search), label = go.textContent;
+  if (from) form.source.value += ":" + from[1].toLowerCase();
+  function fail(kind) {
+    var all = box.querySelectorAll("[data-e]");
+    for (var i = 0; i < all.length; i++) all[i].hidden = all[i].getAttribute("data-e") !== kind;
+    form.email.setAttribute("aria-invalid", kind === "email" ? "true" : "false");
+  }
+  function busy(on) { go.disabled = on; go.textContent = on ? go.getAttribute("data-wait") : label; }
+  form.noValidate = true;
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var mail = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { fail("email"); form.email.focus(); return; }
+    form.email.value = mail;
+    fail(""); busy(true);
+    var done = false, late = setTimeout(function () { end("net"); }, 20000);
+    function end(kind) {
+      if (done) return;
+      done = true; clearTimeout(late); busy(false);
+      if (kind) return fail(kind);
+      box.querySelector("[data-mail]").textContent = mail;
+      location.hash = "ok";
+      document.getElementById("ok").focus();
+    }
+    fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new URLSearchParams(new FormData(form)) })
+      .then(function (r) { return r.json().then(function (j) { end(j.ok ? "" : j.error === "email" || j.error === "rate" ? j.error : "net"); }); })
+      .catch(function () { end("net"); });
+  });
+})();
+</script>
 <footer>
 <nav aria-label="Footer"><a href="support.html">Soporte</a> <a href="press.html">Prensa</a> <a href="privacy.html">Privacidad</a> <a href="mailto:ruzgarnos@gmail.com">ruzgarnos@gmail.com</a></nav>
 <p>© 2026 Rüzgar Kurt · La astrología es un lenguaje simbólico; Aurora Dial no sustituye decisiones médicas, legales ni financieras. Sin cookies, sin rastreo.</p>

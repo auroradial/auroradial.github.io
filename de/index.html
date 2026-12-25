@@ -35,6 +35,7 @@
 <meta name="twitter:image" content="https://auroradial.app/og.png">
 <meta name="twitter:image:alt" content="Aurora Dial: Uranische Astrologie, Hamburger Schule, 90°-Scheibe und Halbsummen auf dem Mac">
 <link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../signup.css">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 </head>
@@ -51,8 +52,26 @@
 <p class="eyebrow">Uranische Astrologie · Hamburger Schule · macOS</p>
 <h1 id="hero-title">Die 90°-Scheibe der Hamburger Schule und Halbsummen auf Ihrem Mac</h1>
 <p class="lead">Aurora Dial ist ein Berechnungs- und Forschungswerkzeug für die Uranische Astrologie – Alfred Wittes Hamburger Schule und Reinhold Ebertins Kosmobiologie. Drehen Sie die 90°-Scheibe, lesen Sie Halbsummen und Planetenbilder und bestimmen Sie Sonnenbögen und Transite, berechnet mit der Präzision von NASA JPL DE440.</p>
-<a class="badge" href="https://apps.apple.com/app/apple-store/id6840237212?pt=128665136&amp;ct=website&amp;mt=8"><img src="../badge-mac-app-store.svg" alt="Laden im Mac App Store" width="156" height="40"></a>
-<p class="note">Kostenloser Download · Pro als Einmalkauf · 3 Tage gratis testen · macOS 15 oder neuer</p>
+<div class="su" id="signup">
+<div class="su-state" id="confirmed" tabindex="-1"><h2 class="su-h">Sie sind auf der Liste</h2><p>Der nächste Astroletter kommt am Morgen. Am 11. und 12. Januar erinnern wir Sie an den Start, an Ihren Gratismonat und den Rabatt im ersten Jahr.</p></div>
+<div class="su-state" id="ok" tabindex="-1" role="status"><h2 class="su-h">Sehen Sie in Ihr Postfach</h2><p>Öffnen Sie die Mail, die wir gerade geschickt haben, und tippen Sie auf den Knopf darin. Dann sind Sie auf der Liste.</p><p><b data-mail></b></p><p>Nichts angekommen? Sehen Sie im Spam-Ordner nach.</p></div>
+<form action="https://mlasmemqaoqcbaohqbww.supabase.co/functions/v1/subscribe" method="post">
+<p class="su-bad su-top" id="invalid">Dieser Link ist nicht mehr gültig. Geben Sie Ihre Adresse noch einmal ein, dann schicken wir einen neuen.</p><p class="su-bad su-top" id="error">Die Anmeldung hat nicht geklappt. Prüfen Sie Ihre Adresse und versuchen Sie es noch einmal.</p>
+<h2 class="su-h">1 Monat gratis, dann 30 % Rabatt im ersten Jahr</h2>
+<p>Mit dem Astroletter bekommen Sie jeden Morgen eine konkrete Tagesprognose aus der Uranischen Astrologie. Am 11. und 12. Januar erinnern wir Sie, wenn die App auf iPhone und iPad startet.</p>
+<div class="su-row">
+<label class="su-l" for="su-email">Ihre E-Mail-Adresse</label>
+<input id="su-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required placeholder="sie@beispiel.de" aria-describedby="su-err">
+<button type="submit" data-wait="Moment …">Anmelden</button>
+</div>
+<div id="su-err" role="alert"><p class="su-bad" data-e="email" hidden>Bitte prüfen Sie die Adresse, sie ist unvollständig oder falsch geschrieben.</p><p class="su-bad" data-e="rate" hidden>Zu viele Versuche in kurzer Zeit. Bitte versuchen Sie es in einigen Minuten noch einmal.</p><p class="su-bad" data-e="net" hidden>Die Anmeldung hat nicht geklappt. Prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal.</p></div>
+<div class="su-trap" aria-hidden="true"><label for="su-web">Website</label><input id="su-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="lang" value="de"><input type="hidden" name="source" value="home">
+<p class="su-fine">Das Angebot gilt für Aurora Dial Pro ab Version 2.0 und kommt am 12. Januar per Mail. Die normale Testphase dauert 14 Tage. Nach dem ersten Jahr verlängert sich Pro jährlich zum normalen Preis; jederzeit kündbar. Die Mails sind auf Englisch, abmelden mit einem Tipp. Ab 16 Jahren. <a href="privacy.html">Datenschutz</a></p>
+</form>
+</div>
+<div class="or"><a class="badge" href="https://apps.apple.com/app/apple-store/id6840237212?pt=128665136&amp;ct=website&amp;mt=8"><img src="../badge-mac-app-store.svg" alt="Laden im Mac App Store" width="156" height="40"></a>
+<p class="note">Kostenloser Download · Pro als Einmalkauf · 3 Tage gratis testen · macOS 15 oder neuer</p></div>
 <div class="shot-hero"><img src="../assets/de/dial-800.jpg" srcset="../assets/de/dial-800.jpg 800w, ../assets/de/dial-1600.jpg 1600w" sizes="(min-width: 1120px) 1080px, 100vw" width="1600" height="1000" alt="Die 90°-Scheibe von Aurora Dial mit Halbsummen auf der Zeigerachse und Transiten im Außenring" fetchpriority="high" decoding="async"></div>
 </section>
 <section id="features" aria-labelledby="features-title">
@@ -118,6 +137,39 @@
 <a class="badge" href="https://apps.apple.com/app/apple-store/id6840237212?pt=128665136&amp;ct=website&amp;mt=8"><img src="../badge-mac-app-store.svg" alt="Laden im Mac App Store" width="156" height="40"></a>
 </section>
 </main>
+<script>
+(function () {
+  var box = document.getElementById("signup"), form = box.querySelector("form"), go = form.querySelector("button");
+  var from = /[?&](?:s|utm_source)=([\w-]{1,24})/.exec(location.search), label = go.textContent;
+  if (from) form.source.value += ":" + from[1].toLowerCase();
+  function fail(kind) {
+    var all = box.querySelectorAll("[data-e]");
+    for (var i = 0; i < all.length; i++) all[i].hidden = all[i].getAttribute("data-e") !== kind;
+    form.email.setAttribute("aria-invalid", kind === "email" ? "true" : "false");
+  }
+  function busy(on) { go.disabled = on; go.textContent = on ? go.getAttribute("data-wait") : label; }
+  form.noValidate = true;
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var mail = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { fail("email"); form.email.focus(); return; }
+    form.email.value = mail;
+    fail(""); busy(true);
+    var done = false, late = setTimeout(function () { end("net"); }, 20000);
+    function end(kind) {
+      if (done) return;
+      done = true; clearTimeout(late); busy(false);
+      if (kind) return fail(kind);
+      box.querySelector("[data-mail]").textContent = mail;
+      location.hash = "ok";
+      document.getElementById("ok").focus();
+    }
+    fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new URLSearchParams(new FormData(form)) })
+      .then(function (r) { return r.json().then(function (j) { end(j.ok ? "" : j.error === "email" || j.error === "rate" ? j.error : "net"); }); })
+      .catch(function () { end("net"); });
+  });
+})();
+</script>
 <footer>
 <nav aria-label="Footer"><a href="support.html">Support</a> <a href="press.html">Presse</a> <a href="privacy.html">Datenschutz</a> <a href="mailto:ruzgarnos@gmail.com">ruzgarnos@gmail.com</a></nav>
 <p class="guides">Ratgeber: <a href="ratgeber/90-grad-scheibe.html">Wie liest man die 90°-Scheibe?</a> · <a href="ratgeber/halbsummen-planetenbilder.html">Halbsummen und Planetenbilder</a></p>

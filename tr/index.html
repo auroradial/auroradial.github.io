@@ -35,6 +35,7 @@
 <meta name="twitter:image" content="https://auroradial.app/og.png">
 <meta name="twitter:image:alt" content="Aurora Dial: Mac için Uranyen astroloji, Hamburg Okulu, 90° kadran ve orta noktalar">
 <link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../signup.css">
 <link rel="icon" type="image/png" sizes="96x96" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 </head>
@@ -51,8 +52,26 @@
 <p class="eyebrow">Uranyen astroloji · Hamburg Okulu · macOS</p>
 <h1 id="hero-title">Hamburg Okulu&#x27;nun 90° kadranı ve orta noktalar, Mac&#x27;inizde</h1>
 <p class="lead">Aurora Dial, Uranyen astroloji için bir hesaplama ve çalışma aracıdır: Alfred Witte&#x27;nin Hamburg Okulu ve Reinhold Ebertin&#x27;in kozmobiyolojisi. 90° kadranı çevirin, orta noktaları ve gezegen resimlerini okuyun, güneş yaylarını ve transitleri zamanlayın; hepsi NASA JPL DE440 hassasiyetiyle.</p>
-<a class="badge" href="https://apps.apple.com/app/apple-store/id6840237212?pt=128665136&amp;ct=website&amp;mt=8"><img src="../badge-mac-app-store.svg" alt="Mac App Store&#x27;dan indirin" width="156" height="40"></a>
-<p class="note">Ücretsiz indirme · Pro tek seferlik satın alma · 3 gün ücretsiz deneme · macOS 15 veya üstü</p>
+<div class="su" id="signup">
+<div class="su-state" id="confirmed" tabindex="-1"><h2 class="su-h">Listedesiniz</h2><p>Sıradaki Astroletter sabah gelir. 11 ve 12 Ocak&#x27;ta çıkışı, ücretsiz ayınızı ve ilk yıl indiriminizi hatırlatırız.</p></div>
+<div class="su-state" id="ok" tabindex="-1" role="status"><h2 class="su-h">Gelen kutunuza bakın</h2><p>Az önce gönderdiğimiz maili açıp içindeki düğmeye dokunun. Kaydınız o zaman tamamlanır.</p><p><b data-mail></b></p><p>Mail gelmediyse spam klasörüne bakın.</p></div>
+<form action="https://mlasmemqaoqcbaohqbww.supabase.co/functions/v1/subscribe" method="post">
+<p class="su-bad su-top" id="invalid">Bu bağlantı artık geçerli değil. Adresinizi yeniden yazın, yeni bir mail gönderelim.</p><p class="su-bad su-top" id="error">Kayıt tamamlanamadı. Adresinizi kontrol edip yeniden deneyin.</p>
+<h2 class="su-h">1 ay ücretsiz, sonra ilk yılınıza %30 indirim</h2>
+<p>Astroletter&#x27;a kaydolun: her sabah, Uranyen astrolojiyle hazırlanmış somut bir günlük öngörü. Uygulama iPhone ve iPad&#x27;e gelirken 11 ve 12 Ocak&#x27;ta da size hatırlatırız.</p>
+<div class="su-row">
+<label class="su-l" for="su-email">E-posta adresiniz</label>
+<input id="su-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required placeholder="siz@ornek.com" aria-describedby="su-err">
+<button type="submit" data-wait="Kaydediliyor…">Kaydol</button>
+</div>
+<div id="su-err" role="alert"><p class="su-bad" data-e="email" hidden>Adresi kontrol edin, eksik ya da yanlış yazılmış.</p><p class="su-bad" data-e="rate" hidden>Kısa sürede çok fazla deneme oldu. Birkaç dakika sonra yeniden deneyin.</p><p class="su-bad" data-e="net" hidden>Kayıt tamamlanamadı. Bağlantınızı kontrol edip yeniden deneyin.</p></div>
+<div class="su-trap" aria-hidden="true"><label for="su-web">Website</label><input id="su-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="lang" value="tr"><input type="hidden" name="source" value="home">
+<p class="su-fine">Teklif, 2.0 sürümüyle Aurora Dial Pro için geçerlidir ve 12 Ocak&#x27;ta maille gelir. Normal deneme 14 gündür. Yıllık Pro ilk yıldan sonra normal fiyatla yenilenir, istediğiniz zaman iptal edersiniz. Listeden tek dokunuşla çıkılır. 16 yaş ve üstü için. <a href="privacy.html">Gizlilik</a></p>
+</form>
+</div>
+<div class="or"><a class="badge" href="https://apps.apple.com/app/apple-store/id6840237212?pt=128665136&amp;ct=website&amp;mt=8"><img src="../badge-mac-app-store.svg" alt="Mac App Store&#x27;dan indirin" width="156" height="40"></a>
+<p class="note">Ücretsiz indirme · Pro tek seferlik satın alma · 3 gün ücretsiz deneme · macOS 15 veya üstü</p></div>
 <div class="shot-hero"><img src="../assets/tr/dial-800.jpg" srcset="../assets/tr/dial-800.jpg 800w, ../assets/tr/dial-1600.jpg 1600w" sizes="(min-width: 1120px) 1080px, 100vw" width="1600" height="1000" alt="Aurora Dial&#x27;ın 90° kadranı: gösterge ekseninde orta noktalar, dış halkada transitler" fetchpriority="high" decoding="async"></div>
 </section>
 <section id="features" aria-labelledby="features-title">
@@ -118,6 +137,39 @@
 <a class="badge" href="https://apps.apple.com/app/apple-store/id6840237212?pt=128665136&amp;ct=website&amp;mt=8"><img src="../badge-mac-app-store.svg" alt="Mac App Store&#x27;dan indirin" width="156" height="40"></a>
 </section>
 </main>
+<script>
+(function () {
+  var box = document.getElementById("signup"), form = box.querySelector("form"), go = form.querySelector("button");
+  var from = /[?&](?:s|utm_source)=([\w-]{1,24})/.exec(location.search), label = go.textContent;
+  if (from) form.source.value += ":" + from[1].toLowerCase();
+  function fail(kind) {
+    var all = box.querySelectorAll("[data-e]");
+    for (var i = 0; i < all.length; i++) all[i].hidden = all[i].getAttribute("data-e") !== kind;
+    form.email.setAttribute("aria-invalid", kind === "email" ? "true" : "false");
+  }
+  function busy(on) { go.disabled = on; go.textContent = on ? go.getAttribute("data-wait") : label; }
+  form.noValidate = true;
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var mail = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { fail("email"); form.email.focus(); return; }
+    form.email.value = mail;
+    fail(""); busy(true);
+    var done = false, late = setTimeout(function () { end("net"); }, 20000);
+    function end(kind) {
+      if (done) return;
+      done = true; clearTimeout(late); busy(false);
+      if (kind) return fail(kind);
+      box.querySelector("[data-mail]").textContent = mail;
+      location.hash = "ok";
+      document.getElementById("ok").focus();
+    }
+    fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new URLSearchParams(new FormData(form)) })
+      .then(function (r) { return r.json().then(function (j) { end(j.ok ? "" : j.error === "email" || j.error === "rate" ? j.error : "net"); }); })
+      .catch(function () { end("net"); });
+  });
+})();
+</script>
 <footer>
 <nav aria-label="Footer"><a href="support.html">Destek</a> <a href="press.html">Basın</a> <a href="privacy.html">Gizlilik</a> <a href="mailto:ruzgarnos@gmail.com">ruzgarnos@gmail.com</a></nav>
 <p class="guides">Rehberler: <a href="rehber/90-derece-kadran.html">90° kadran nasıl okunur?</a> · <a href="rehber/orta-nokta-gezegen-resmi.html">Orta nokta ve gezegen resmi nedir?</a></p>
