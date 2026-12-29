@@ -20,6 +20,12 @@
 .su-state{display:none;scroll-margin-top:90px}
 .su .su-state:focus{outline:0}
 .su-state p+p{margin-top:10px}
+.su-steps{list-style:none;counter-reset:s;margin:16px 0;padding:0}
+.su-steps li{counter-increment:s;position:relative;min-height:32px;padding:4px 0 4px 44px;font-weight:600;color:#0b0e12}
+.su-steps li+li{margin-top:10px}
+.su-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#0b0e12;color:#fff1dc;text-align:center;line-height:32px}
+.su .su-look{background:#0b0e12;color:#fff1dc;border-radius:14px;padding:14px 16px}
+.su .su-look b{display:block;color:#fff1dc}
 .su-state:target{display:block}
 .su-state:target~form{display:none}
 .su .su-top{display:none;scroll-margin-top:90px}
