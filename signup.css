@@ -24,6 +24,9 @@
 .su-steps li{counter-increment:s;position:relative;min-height:32px;padding:4px 0 4px 44px;font-weight:600;color:#0b0e12}
 .su-steps li+li{margin-top:10px}
 .su-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#0b0e12;color:#fff1dc;text-align:center;line-height:32px}
+.su .su-go{display:flex;align-items:center;justify-content:center;min-height:52px;margin:0 0 14px;padding:8px 22px;border-radius:14px;background:#17756a;color:#fff;font-weight:650;text-decoration:none}
+.su .su-go:hover{background:#0f5a51;color:#fff}
+.su .su-go[hidden]{display:none}
 .su .su-look{background:#0b0e12;color:#fff1dc;border-radius:14px;padding:14px 16px}
 .su .su-look b{display:block;color:#fff1dc}
 .su-state:target{display:block}

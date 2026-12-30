@@ -92,7 +92,7 @@
 <p class="sub">Aurora Dial bir astroloji uygulaması. Doğum tarihinizi girin; gününüzün temasını ve önünüzdeki en güçlü günleri sade sözcüklerle okuyun.</p>
 <div class="su" id="signup">
 <div class="su-state" id="confirmed" tabindex="-1"><h2 class="su-h">Listedesiniz</h2><p>Sıradaki Astroletter sabah gelir. 11 ve 12 Ocak&#x27;ta çıkışı, ücretsiz ayınızı ve ilk yıl indiriminizi hatırlatırız.</p></div>
-<div class="su-state" id="ok" tabindex="-1" role="status"><h2 class="su-h">Son bir adım: adresinizi onaylayın</h2><p>Size bir mail gönderdik. İçindeki düğmeye dokunmadan listeye girmezsiniz.</p><p><b data-mail></b></p><ol class="su-steps"><li>“<span lang="en">Confirm your address for Aurora Dial</span>” başlıklı maili açın.</li><li>İçindeki “<span lang="en">Confirm my address</span>” düğmesine dokunun.</li></ol><p class="su-look"><b>Mail görünmüyor mu?</b> Spam ya da gereksiz klasörüne ve Tanıtımlar sekmesine bakın.</p></div>
+<div class="su-state" id="ok" tabindex="-1" role="status"><h2 class="su-h">Son bir adım: adresinizi onaylayın</h2><p>Size bir mail gönderdik. İçindeki düğmeye dokunmadan listeye girmezsiniz.</p><p><b data-mail></b></p><ol class="su-steps"><li>“<span lang="en">Confirm your address for Aurora Dial</span>” başlıklı maili açın.</li><li>İçindeki “<span lang="en">Confirm my address</span>” düğmesine dokunun.</li></ol><a class="su-go" data-gmail hidden>Gmail’i açın</a><p class="su-look"><b>Mail görünmüyor mu?</b> Spam ya da gereksiz klasörüne ve Tanıtımlar ile Güncellemeler sekmelerine bakın.</p></div>
 <form action="https://mlasmemqaoqcbaohqbww.supabase.co/functions/v1/subscribe" method="post">
 <p class="su-bad su-top" id="invalid">Bu bağlantı artık geçerli değil. Adresinizi yeniden yazın, yeni bir mail gönderelim.</p><p class="su-bad su-top" id="error">Kayıt tamamlanamadı. Adresinizi kontrol edip yeniden deneyin.</p>
 <h2 class="su-h">1 ay ücretsiz, sonra ilk yılınıza %30 indirim</h2>
@@ -182,6 +182,14 @@
       done = true; clearTimeout(late); busy(false);
       if (kind) return fail(kind);
       box.querySelector("[data-mail]").textContent = mail;
+      if (/@(gmail|googlemail)\.com$/i.test(mail)) {
+        // Inside Instagram a plain link would end at a login page: iPhones open the Gmail app, Android opens Gmail in Chrome.
+        var gmail = box.querySelector("[data-gmail]"), web = "https://mail.google.com/mail/", ua = navigator.userAgent;
+        gmail.href = /iPhone|iPad|iPod/.test(ua) ? "googlegmail://"
+          : /Android/.test(ua) ? "intent://mail.google.com/mail/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(web) + ";end"
+          : web + "?authuser=" + encodeURIComponent(mail) + "#search/" + encodeURIComponent("from:letter@auroradial.app in:anywhere");
+        gmail.hidden = false;
+      }
       location.hash = "ok";
       document.getElementById("ok").focus();
     }
