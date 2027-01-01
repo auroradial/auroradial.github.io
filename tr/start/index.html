@@ -183,10 +183,10 @@
       if (kind) return fail(kind);
       box.querySelector("[data-mail]").textContent = mail;
       if (/@(gmail|googlemail)\.com$/i.test(mail)) {
-        // Inside Instagram a plain link would end at a login page: iPhones open the Gmail app, Android opens Gmail in Chrome.
+        // Inside Instagram a plain link would end at a login page: both links open the Gmail app. Android goes to the website if the app is missing.
         var gmail = box.querySelector("[data-gmail]"), web = "https://mail.google.com/mail/", ua = navigator.userAgent;
         gmail.href = /iPhone|iPad|iPod/.test(ua) ? "googlegmail://"
-          : /Android/.test(ua) ? "intent://mail.google.com/mail/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(web) + ";end"
+          : /Android/.test(ua) ? "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.google.android.gm;S.browser_fallback_url=" + encodeURIComponent(web) + ";end"
           : web + "?authuser=" + encodeURIComponent(mail) + "#search/" + encodeURIComponent("from:letter@auroradial.app in:anywhere");
         gmail.hidden = false;
       }
